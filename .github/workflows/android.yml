@@ -26,6 +26,9 @@ jobs:
         with:
           submodules: true
 
+      - name: Apply KD theme
+        run: unzip -o kd_theme.zip
+
       - name: Get LTW
         uses: dawidd6/action-download-artifact@v6
         continue-on-error: true
