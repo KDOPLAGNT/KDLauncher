@@ -1,0 +1,23 @@
+name: KD Client
+on:
+  workflow_dispatch:
+  push:
+    paths: [kd_client.zip, .github/workflows/client.yml]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o kd_client.zip -d kdclient
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - run: gradle -p kdclient build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kd-client
+          path: kdclient/build/libs/*.jar
